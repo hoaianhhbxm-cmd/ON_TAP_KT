@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đề kiểm tra Cuối Học kì I - Toán 11 (Mã đề 116) - Trường THPT Hoà Bình</title>
+<style>
+  :root {
+    --primary: #1a5276;
+    --primary-light: #eaf2f8;
+    --accent: #2980b9;
+    --correct-bg: #d4efdf;
+    --correct-border: #27ae60;
+    --correct-text: #145a32;
+    --wrong-bg: #fadbd8;
+    --wrong-border: #e74c3c;
+    --wrong-text: #78281f;
+    --border: #d5dbdb;
+    --text: #212f3d;
+    --bg: #f4f6f9;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Times New Roman", serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 12px;
+    line-height: 1.65;
+    font-size: 16px;
+  }
+  #submit-toggle {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .exam-container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+    padding: 20px;
+  }
+  .exam-header {
+    border-bottom: 2px solid var(--primary);
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .header-left, .header-right {
+    flex: 1 1 280px;
+    text-align: center;
+  }
+  .school-name {
+    font-weight: 700;
+    font-size: 1.08em;
+    color: var(--primary);
+    text-transform: uppercase;
+  }
+  .dept-name {
+    font-weight: 700;
+    font-size: 0.98em;
+    color: var(--primary);
+  }
+  .teacher-info {
+    font-size: 0.94em;
+    color: #34495e;
+    margin-top: 3px;
+  }
+  .exam-title {
+    font-weight: 800;
+    font-size: 1.2em;
+    color: #c0392b;
+    text-transform: uppercase;
+  }
+  .exam-meta {
+    font-size: 0.95em;
+    color: #2c3e50;
+    margin-top: 2px;
+  }
+  .student-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+    background: var(--primary-light);
+    padding: 12px;
+    border-radius: 8px;
+  }
+  .student-bar label {
+    flex: 1 1 220px;
+    font-weight: 600;
+    font-size: 0.95em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .student-bar input {
+    flex: 1;
+    padding: 6px 10px;
+    border: 1px solid #aeb6bf;
+    border-radius: 6px;
+    font-size: 15px;
+    background: #fff;
+  }
+  .part-title {
+    background: var(--primary);
+    color: #fff;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 1.05em;
+    margin: 26px 0 14px;
+  }
+  .part-note {
+    font-style: italic;
+    font-weight: 400;
+    font-size: 0.92em;
+    display: block;
+    margin-top: 2px;
+    opacity: 0.95;
+  }
+  .question-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    background: #fff;
+  }
+  .q-text {
+    margin-bottom: 10px;
+  }
+  .q-num {
+    font-weight: 700;
+    color: var(--primary);
+  }
+  .sub-q {
+    margin: 8px 0 6px 12px;
+  }
+  .svg-wrap {
+    width: 100%;
+    overflow-x: auto;
+    text-align: center;
+    margin: 10px 0;
+  }
+  .svg-wrap svg {
+    max-width: 100%;
+    height: auto;
+  }
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+    font-size: 0.95em;
+  }
+  table.data-table th, table.data-table td {
+    border: 1px solid #7f8c8d;
+    padding: 7px 6px;
+    text-align: center;
+  }
+  table.data-table th {
+    background: #ebf5fb;
+    font-weight: 700;
+  }
+
+  /* PART I: Vertical radio options */
+  .mcq-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .mcq-item {
+    position: relative;
+  }
+  .mcq-item input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .mcq-item label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    background: #fafbfc;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .mcq-item input[type="radio"]:checked + label {
+    background: #d6eaf8;
+    border-color: var(--accent);
+    font-weight: 600;
+  }
+  .opt-letter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #e5e8e8;
+    font-weight: 700;
+    font-size: 0.9em;
+    flex-shrink: 0;
+  }
+  .mcq-item input[type="radio"]:checked + label .opt-letter {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  /* PART II: True/False 3-column table */
+  table.tf-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+  }
+  table.tf-table th, table.tf-table td {
+    border: 1px solid var(--border);
+    padding: 9px 8px;
+    vertical-align: middle;
+  }
+  table.tf-table th {
+    background: var(--primary-light);
+    color: var(--primary);
+    font-weight: 700;
+    text-align: center;
+  }
+  table.tf-table td.tf-stmt {
+    text-align: left;
+  }
+  table.tf-table td.tf-choice {
+    width: 72px;
+    text-align: center;
+  }
+  .tf-choice input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .tf-choice label {
+    display: inline-block;
+    padding: 5px 12px;
+    border: 1.5px solid #bdc3c7;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9em;
+    background: #fff;
+    min-width: 52px;
+  }
+  .tf-choice input[type="radio"]:checked + label {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  /* PART III: Short answer */
+  .sa-input-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+  .sa-input-row label {
+    font-weight: 700;
+    color: var(--primary);
+  }
+  .sa-input-row input[type="text"] {
+    width: 210px;
+    padding: 8px 12px;
+    border: 1.5px solid #95a5a6;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  /* PART IV: Essay workspace */
+  .essay-box {
+    margin-top: 8px;
+  }
+  .essay-box textarea {
+    width: 100%;
+    min-height: 76px;
+    padding: 8px 10px;
+    border: 1.5px solid #bdc3c7;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 15px;
+    resize: vertical;
+  }
+
+  /* Solution boxes (hidden until submitted) */
+  .solution-box {
+    display: none;
+    margin-top: 12px;
+    padding: 12px 14px;
+    background: #f8f9f9;
+    border-left: 4px solid var(--correct-border);
+    border-radius: 6px;
+    font-size: 0.95em;
+  }
+  .solution-box .ans-badge {
+    display: inline-block;
+    background: var(--correct-border);
+    color: #fff;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 12px;
+    margin-bottom: 6px;
+    font-size: 0.9em;
+  }
+
+  /* Scoring guide & Submit button */
+  .scoring-guide {
+    margin: 26px 0 18px;
+    padding: 14px 16px;
+    background: #fef9e7;
+    border: 1.5px solid #f4d03f;
+    border-radius: 10px;
+  }
+  .scoring-guide h3 {
+    margin: 0 0 8px;
+    color: #9a7d0a;
+    font-size: 1.05em;
+  }
+  .scoring-guide table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92em;
+    background: #fff;
+  }
+  .scoring-guide th, .scoring-guide td {
+    border: 1px solid #f7dc6f;
+    padding: 7px 8px;
+    text-align: left;
+  }
+  .scoring-guide th {
+    background: #fcf3cf;
+    font-weight: 700;
+  }
+  .submit-area {
+    text-align: center;
+    margin: 20px 0 10px;
+  }
+  .submit-btn {
+    display: inline-block;
+    background: #27ae60;
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.1em;
+    padding: 13px 32px;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(39, 174, 96, 0.35);
+    user-select: none;
+  }
+  .submit-btn::after {
+    content: "Nộp bài và Xem đáp án";
+  }
+  .submitted-banner {
+    display: none;
+    margin: 16px 0;
+    padding: 14px;
+    background: var(--correct-bg);
+    border: 1.5px solid var(--correct-border);
+    color: var(--correct-text);
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 700;
+  }
+
+  /* ====== PURE CSS GRADING WHEN #submit-toggle:checked ====== */
+  #submit-toggle:checked ~ .exam-container .solution-box {
+    display: block;
+  }
+  #submit-toggle:checked ~ .exam-container .submitted-banner {
+    display: block;
+  }
+  #submit-toggle:checked ~ .exam-container .submit-btn {
+    background: #7f8c8d;
+    box-shadow: none;
+  }
+  #submit-toggle:checked ~ .exam-container .submit-btn::after {
+    content: "Ẩn đáp án / Làm lại";
+  }
+
+  /* Part I: highlight wrong user choice in red, correct choice in green */
+  #submit-toggle:checked ~ .exam-container .mcq-item input[type="radio"]:checked + label {
+    background: var(--wrong-bg);
+    border-color: var(--wrong-border);
+    color: var(--wrong-text);
+  }
+  #submit-toggle:checked ~ .exam-container .mcq-item input[type="radio"]:checked + label .opt-letter {
+    background: var(--wrong-border);
+    color: #fff;
+  }
+  #submit-toggle:checked ~ .exam-container .mcq-item.is-correct label,
+  #submit-toggle:checked ~ .exam-container .mcq-item.is-correct input[type="radio"]:checked + label {
+    background: var(--correct-bg);
+    border-color: var(--correct-border);
+    color: var(--correct-text);
+    font-weight: 700;
+  }
+  #submit-toggle:checked ~ .exam-container .mcq-item.is-correct label .opt-letter,
+  #submit-toggle:checked ~ .exam-container .mcq-item.is-correct input[type="radio"]:checked + label .opt-letter {
+    background: var(--correct-border);
+    color: #fff;
+  }
+  #submit-toggle:checked ~ .exam-container .mcq-item.is-correct label::after {
+    content: " ✓";
+    margin-left: auto;
+    font-weight: 800;
+    color: var(--correct-border);
+  }
+
+  /* Part II: highlight wrong user choice in red, correct choice in green */
+  #submit-toggle:checked ~ .exam-container .tf-choice input[type="radio"]:checked + label {
+    background: var(--wrong-bg);
+    border-color: var(--wrong-border);
+    color: var(--wrong-text);
+  }
+  #submit-toggle:checked ~ .exam-container .tf-choice.is-correct label,
+  #submit-toggle:checked ~ .exam-container .tf-choice.is-correct input[type="radio"]:checked + label {
+    background: var(--correct-bg);
+    border-color: var(--correct-border);
+    color: var(--correct-text);
+    font-weight: 700;
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 6px; font-size: 15px; }
+    .exam-container { padding: 12px; }
+    table.tf-table td.tf-choice { width: 58px; padding: 6px 3px; }
+    .tf-choice label { padding: 4px 6px; min-width: 44px; font-size: 0.85em; }
+  }
+</style>
+</head>
+<body>
+
+<input type="checkbox" id="submit-toggle">
+
+<div class="exam-container">
+  <div class="exam-header">
+    <div class="header-left">
+      <div class="school-name">TRƯỜNG THPT HOÀ BÌNH</div>
+      <div class="dept-name">TỔ TOÁN - TIN</div>
+      <div class="teacher-info"><strong>GV:</strong> Nguyễn Thế Hải &nbsp;|&nbsp; <strong>SĐT:</strong> 0373305763</div>
+    </div>
+    <div class="header-right">
+      <div class="exam-title">ĐỀ KIỂM TRA CUỐI HỌC KÌ I – NĂM HỌC 2026 – 2027</div>
+      <div class="exam-meta"><strong>Môn: TOÁN – Lớp 11 (Kết nối tri thức)</strong> &nbsp;|&nbsp; Thời gian: 90 phút &nbsp;|&nbsp; Mã đề: 116</div>
+    </div>
+  </div>
+
+  <div class="student-bar">
+    <label>Họ và tên: <input type="text" placeholder="Nhập họ và tên học sinh"></label>
+    <label>Lớp: <input type="text" placeholder="Nhập lớp"></label>
+  </div>
+
+  <!-- ================= PHẦN I ================= -->
+  <div class="part-title">
+    PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn (12 câu – 3,0 điểm)
+    <span class="part-note">Học sinh trả lời từ câu 1 đến câu 12. Mỗi câu hỏi chỉ chọn một phương án.</span>
+  </div>
+
+  <!-- Câu 1 -->
+  <div class="question-card">
+    <div class="q-text">
+      <span class="q-num">Câu 1.</span> Với mọi góc lượng giác <math><mi>a</mi></math> và <math><mi>b</mi></math>, đẳng thức nào sau đây đúng?
+    </div>
+    <div class="mcq-options">
+      <div class="mcq-item is-correct"><input type="radio" name="p1q1" id="p1q1a"><label for="p1q1a"><span class="opt-letter">A</span> <math><mi>sin</mi><mo>(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>)</mo><mo>+</mo><mi>sin</mi><mo>(</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo>)</mo><mo>=</mo><mn>2</mn><mi>sin</mi><mi>a</mi><mi>cos</mi><mi>b</mi></math>.</label></div>
+      <div class="mcq-item"><input type="radio" name="p1q1" id="p1q1b"><label for="p1q1b"><span class="opt-letter">B</span> <math><mi>sin</mi><mo>(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>)</mo><mo>+</mo><mi>sin</mi><mo>(</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo>)</mo><mo>=</mo><mn>2</mn><mi>cos</mi><mi>a</mi><mi>sin</mi><mi>b</mi></math>.</label></div>
+      <div class="mcq-item"><input type="radio" name="p1q1" id="p1q1c"><label for="p1q1c"><span class="opt-letter">C</span> <math><mi>cos</mi><mo>(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>)</mo><mo>+</mo><mi>cos</mi><mo>(</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo>)</mo><mo>=</mo><mo>−</mo><mn>2</mn><mi>sin</mi><mi>a</mi><mi>sin</mi><mi>b</mi></math>.</label></div>
+      <div class="mcq-item"><input type="radio" name="p1q1" id="p1q1d"><label for="p1q1d"><span class="opt-letter">D</span> <math><mi>cos</mi><mo>(</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo>)</mo><mo>−</mo><mi>cos</mi><mo>(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>)</mo><mo>=</mo><mn>2</mn><mi>cos</mi><mi>a</mi><mi>cos</mi><mi>b</mi></math>.</label></div>
+    </div>
+    <div class="solution-box">
+      <span class="ans-badge">Đáp án đúng: A</span><br>
+      Theo công thức biến đổi tổng thành tích: <math><mi>sin</mi><mo>(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>)</mo><mo>+</mo><mi>sin</mi><mo>(</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo>)</mo><mo>=</mo><mn>2</mn><mi>sin</mi><mi>a</mi><mi>cos</mi><mi>b</mi></math>.
+    </div>
+  </div>
+
+  <!-- Câu 2 -->
+  <div class="question-card">
+    <div class="q-text">
+      <span class="q-num">Câu 2.</span> Cho cấp số nhân <math><mo>(</mo><msub><mi>u</mi><mi>n</mi></msub><mo>)</mo></math> có số hạng đầu <math><msub><mi>u</mi><mn>1</mn></msub><mo>=</mo><mn>2</mn></math> và công bội <math><mi>q</mi><mo>=</mo><mn>3</mn></math>. Số hạng thứ tư của cấp số nhân đã cho bằng:
+    </div>
+    <div class="mcq-options">
+      <div class="mcq-item"><input type="radio" name="p1q2" id="p1q2a"><label for="p1q2a"><span class="opt-letter">A</span> 18.</label></div>
+      <div class="mcq-item"><input type="radio" name="p1q2" id="p1q2b"><label for="p1q2b"><span class="opt-letter">B</span> 24.</label></div>
+      <div class="mcq-item is-correct"><input type="radio" name="p1q2" id="p1q2c"><label for="p1q2c"><span class="opt-letter">C</span> 54.</label></div>
+      <div class="mcq-item"><input type="radio" name="p1q2" id="p1q2d"><label for="p1q2d"><span class="opt-letter">D</span> 162.</label></div>
+    </div>
+    <div class="solution-box">
+      <span class="ans-badge">Đáp án đúng: C</span><br>
+      Số hạng thứ tư của cấp số nhân là <math><msub><mi>u</mi><mn>4</mn></msub><mo>=</mo><msub><mi>u</mi><mn>1</mn></msub><mo>⋅</mo><msup><mi>q</mi><mn>3</mn></msup><mo>=</mo><mn>2</mn><mo>⋅</mo><msup><mn>3</mn><mn>3</mn></msup><mo>=</mo><mn>54</mn></math>.
+    </div>
+  </div>
+
+  <!-- Câu 3 -->
+  <div class="question-card">
+    <div class="q-text">
+      <span class="q-num">Câu 3.</span> Khảo sát thời gian đọc sách mỗi ngày (đơn vị: phút) của 40 học sinh lớp 11A, ta thu được mẫu số liệu ghép nhóm sau:
+    </div>
+    <table class="data-table">
+      <tr><th>Thời gian (phút)</th><td>[10; 20)</td><td>[20; 30)</td><td>[30; 40)</td><td>[40; 50)</td></tr>
+      <tr><th>Số học sinh</th><td>6</td><td>14</td><td>12</td><td>8</td></tr>
+    </table>
+    <div class="q-text">Nhóm chứa mốt của mẫu số liệu ghép nhóm trên là:</div>
+    <div class="mcq-options">
+      <div class="mcq-item"><input type="radio" name="p1q3" id="p1q3a"><label for="p1q3a"><span class="opt-letter">A</span> [10; 20).</label></div>
+      <div class="mcq-item is-correct"><input type="radio" name="p1q3" id="p1q3b"><label for="p1q3b"><span class="opt-letter">B</span> [20; 30).</label></div>
+      <div class="mcq-item"><input type="radio" name="p1q3" id="p1q3c"><label for="p1q3c"><span class="opt-letter">C</span> [30; 40).</label></div>
+      <div class="mcq-item"><input type="radio" name="p1q3" id="p1q3d"><label for="p1q3d"><span class="opt-letter">D</span> [40; 50).</label></div>
+    </div>
+    <div class="solution-box">
+      <span class="ans-badge">Đáp án đúng: B</span><br>
+      Nhóm có tần số lớn nhất (14 học sinh) là nhóm <strong>[20; 30)</strong>, nên đây là nhóm chứa mốt.
+    </div>
+  </div>
+
+  <!-- Câu 4 -->
+  <div class="question-card">
+    <div class="q-text">
+      <span class="q-num">Câu 4.</span> Sử dụng bảng số liệu ghép nhóm ở Câu 3, thời gian đọc sách trung bình mỗi ngày của 40 học sinh đó bằng:
+    </div>
+    <div class="mcq-options">
+      <div class="mcq-item"><input type="radio" name="p1q4" id="p1q4a"><label for="p1q4a"><span class="opt-letter">A</span> 25 phút.</label></div>
+      <div class="mcq-item"><input type="radio" name="p1q4" id="p1q4b"><label for="p1q4b"><span class="opt-letter">B</span> 30 phút.</label></div>
+      <div class="mcq-item"><input type="radio" name="p1q4" id="p1q4c"><label for="p1q4c"><span class="opt-letter">C</span> 32,5 phút.</label></div>
+      <div class="mcq-item is-correct"><input type="radio" name="p1q4" id="p1q4d"><label for="p1q4d"><span class="opt-letter">D</span> 30,5 phút.</label></div>
+    </div>
+    <div class="solution-box">
+      <span class="ans-badge">Đáp án đúng: D</span><br>
+      Giá trị đại diện các nhóm lần lượt là 15; 25; 35; 45. Số trung bình: <math><mover><mi>x</mi><mo>¯</mo></mover><mo>=</mo><mfrac><mrow><mn>6</mn><mo>⋅</mo><mn>15</mn><mo>+</mo><mn>14</mn><mo>⋅</mo><mn>25</mn><mo>+</mo><mn>12</mn><mo>⋅</mo><mn>35</mn><mo>+</mo><mn>8</mn><mo>⋅</mo><mn>45</mn></mrow><mn>40</mn></mfrac><mo>=</mo><mfrac><mn>1220</mn><mn>40</mn></mfrac><mo>=</mo><mn>30,5</mn></math> phút.
+    </div>
+  </div>
+
+  <!-- Câu 5 -->
+  <div class="question-card">
+    <div class="q-text">
+      <span class="q-num">Câu 5.</span> Trong không gian, qua ba điểm không thẳng hàng xác định được bao nhiêu mặt phẳng?
+    </div>
+    <div class="mcq-options">
+      <div class="mcq-item is-correct"><input type="radio" name="p1q5" id="p1q5a"><label for="p1q5a"><span class="opt-letter">A</span> 1.</label></div>
+      <div class="mcq-item"><input type="radio" name="p1q5" id="p1q5b"><label for="p1q5b"><span class="opt-letter">B</span> 2.</label></div>
+      <div class="mcq-item"><input type="radio" name="p1q5" id="p1q5c"><label for="p1q5c"><span class="opt-letter">C</span> 3.</label></div>
+      <div class="mcq-item"><input type="radio" name="p1q5" id="p1q5d"><label for="p1q5d"><span class="opt-letter">D</span> Vô số.</label></div>
+    </div>
+    <div class="solution-box">
+      <span class="ans-badge">Đáp án đúng: A</span><br>
+      Theo tính chất thừa nhận hình học không gian: qua ba điểm không thẳng hàng xác định được duy nhất <strong>1</strong> mặt phẳng.
+    </div>
+  </div>
+
+  <!-- Câu 6 -->
+  <div class="question-card">
+    <div class="q-text">
+      <span class="q-num">Câu 6.</span> Cho hình chóp <math><mi>S</mi><mo>.</mo><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi></math> có đáy <math><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi></math> là hình bình hành tâm <math><mi>O</mi></math>. Giao tuyến của hai mặt phẳng <math><mo>(</mo><mi>S</mi><mi>A</mi><mi>C</mi><mo>)</mo></math> và <math><mo>(</mo><mi>S</mi><mi>B</mi><mi>D</mi><mo>)</mo></math> là đường thẳng nào dưới đây?
+    </div>
+    <div class="mcq-options">
+      <div class="mcq-item"><input type="radio" name="p1q6" id="p1q6a"><label for="p1q6a"><span class="opt-letter">A</span> <math><mi>S</mi><mi>A</mi></math>.</label></div>
+      <div class="mcq-item is-correct"><input type="radio" name="p1q6" id="p1q6b"><label for="p1q6b"><span class="opt-letter">B</span> <math><mi>S</mi><mi>O</mi></math>.</label></div>
+      <div class="mcq-item"><input type="radio" name="p1q6" id="p1q6c"><label for="p1q6c"><span class="opt-letter">C</span> <math><mi>S</mi><mi>C</mi></math>.</label></div>
+      <div class="mcq-item"><input type="radio" name="p1q6" id="p1q6d"><label for="p1q6d"><span class="opt-letter">D</span> <math><mi>A</mi><mi>C</mi></math>.</label></div>
+    </div>
+    <div class="solution-box">
+      <span class="ans-badge">Đáp án đúng: B</span><br>
+      Hai mặt phẳng <math><mo>(</mo><mi>S</mi><mi>A</mi><mi>C</mi><mo>)</mo></math> và <math><mo>(</mo><mi>S</mi><mi>B</mi><mi>D</mi><mo>)</mo></math> có hai điểm chung là <math><mi>S</mi></math> và <math><mi>O</mi></math> nên giao tuyến là đường thẳng <math><mi>S</mi><mi>O</mi></math>.
+    </div>
+  </div>
+
+  <!-- Câu 7 -->
+  <div class="question-card">
+    <div class="q-text">
+      <span class="q-num">Câu 7.</span> Cho tứ diện <math><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi></math>. Gọi <math><mi>M</mi></math> và <math><mi>N</mi></math> lần lượt là trung điểm của các cạnh <math><mi>A</mi><mi>B</mi></math> và <math><mi>A</mi><mi>C</mi></math>. Đường thẳng <math><mi>M</mi><mi>N</mi></math> song song với đường thẳng nào sau đây?
+    </div>
+    <div class="mcq-options">
+      <div class="mcq-item"><input type="radio" name="p1q7" id="p1q7a"><label for="p1q7a"><span class="opt-letter">A</span> <math><mi>B</mi><mi>D</mi></math>.</label></div>
+      <div class="mcq-item"><input type="radio" name="p1q7" id="p1q7b"><label for="p1q7b"><span class="opt-letter">B</span> <math><mi>C</mi><mi>D</mi></math>.</label></div>
+      <div class="mcq-item is-correct"><input type="radio" name="p1q7" id="p1q7c"><label for="p1q7c"><span class="opt-letter">C</span> <math><mi>B</mi><mi>C</mi></math>.</label></div>
+      <div class="mcq-item"><input type="radio" name="p1q7" id="p1q7d"><label for="p1q7d"><span class="opt-letter">D</span> <math><mi>A</mi><mi>D</mi></math>.</label></div>
+    </div>
+    <div class="solution-box">
+      <span class="ans-badge">Đáp án đúng: C</span><br>
+      Trong tam giác <math><mi>A</mi><mi>B</mi><mi>C</mi></math>, <math><mi>M</mi><mi>N</mi></math> là đường trung bình nên <math><mi>M</mi><mi>N</mi><mo>∥</mo><mi>B</mi><mi>C</mi></math>.
+    </div>
+  </div>
+
+  <!-- Câu 8 -->
+  <div class="question-card">
+    <div class="q-text">
+      <span class="q-num">Câu 8.</span> Cho hình chóp <math><mi>S</mi><mo>.</mo><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi></math> có đáy <math><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi></math> là hình bình hành. Đường thẳng <math><mi>A</mi><mi>D</mi></math> song song với mặt phẳng nào dưới đây?
+    </div>
+    <div class="mcq-options">
+      <div class="mcq-item"><input type="radio" name="p1q8" id="p1q8a"><label for="p1q8a"><span class="opt-letter">A</span> <math><mo>(</mo><mi>S</mi><mi>A</mi><mi>B</mi><mo>)</mo></math>.</label></div>
+      <div class="mcq-item"><input type="radio" name="p1q8" id="p1q8b"><label for="p1q8b"><span class="opt-letter">B</span> <math><mo>(</mo><mi>S</mi><mi>C</mi><mi>D</mi><mo>)</mo></math>.</label></div>
+      <div class="mcq-item"><input type="radio" name="p1q8" id="p1q8c"><label for="p1q8c"><span class="opt-letter">C</span> <math><mo>(</mo><mi>S</mi><mi>A</mi><mi>C</mi><mo>)</mo></math>.</label></div>
+      <div class="mcq-item is-correct"><input type="radio" name="p1q8" id="p1q8d"><label for="p1q8d"><span class="opt-letter">D</span> <math><mo>(</mo><mi>S</mi><mi>B</mi><mi>C</mi><mo>)</mo></math>.</label></div>
+    </div>
+    <div class="solution-box">
+      <span class="ans-badge">Đáp án đúng: D</span><br>
+      Vì <math><mi>A</mi><mi>D</mi><mo>∥</mo><mi>B</mi><mi>C</mi></math>, <math><mi>B</mi><mi>C</mi><mo>⊂</mo><mo>(</mo><mi>S</mi><mi>B</mi><mi>C</mi><mo>)</mo></math> và <math><mi>A</mi><mi>D</mi><mo>⊄</mo><mo>(</mo><mi>S</mi><mi>B</mi><mi>C</mi><mo>)</mo></math> nên <math><mi>A</mi><mi>D</mi><mo>∥</mo><mo>(</mo><mi>S</mi><mi>B</mi><mi>C</mi><mo>)</mo></math>.
+    </div>
+  </div>
+
+  <!-- Câu 9 -->
+  <div class="question-card">
+    <div class="q-text">
+      <span class="q-num">Câu 9.</span> Cho hình chóp <math><mi>S</mi><mo>.</mo><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi></math> có đáy <math><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi></math> là hình bình hành. Gọi <math><mi>M</mi></math> là trung điểm của cạnh <math><mi>A</mi><mi>B</mi></math>, <math><mi>N</mi></math> là trung điểm của cạnh <math><mi>C</mi><mi>D</mi></math> và <math><mi>P</mi></math> là điểm thuộc cạnh <math><mi>S</mi><mi>A</mi></math> sao cho <math><mi>S</mi><mi>P</mi><mo>=</mo><mn>2</mn><mi>P</mi><mi>A</mi></math>. Mặt phẳng <math><mo>(</mo><mi>M</mi><mi>N</mi><mi>P</mi><mo>)</mo></math> cắt cạnh <math><mi>S</mi><mi>D</mi></math> tại điểm <math><mi>Q</mi></math>. Tỉ số <math><mfrac><mrow><mi>S</mi><mi>Q</mi></mrow><mrow><mi>S</mi><mi>D</mi></mrow></mfrac></math> bằng:
+    </div>
+    <div class="mcq-options">
+      <div class="mcq-item"><input type="radio" name="p1q9" id="p1q9a"><label for="p1q9a"><span class="opt-letter">A</span> <math><mfrac><mn>1</mn><mn>3</mn></mfrac></math>.</label></div>
+      <div class="mcq-item is-correct"><input type="radio" name="p1q9" id="p1q9b"><label for="p1q9b"><span class="opt-letter">B</span> <math><mfrac><mn>2</mn><mn>3</mn></mfrac></math>.</label></div>
+      <div class="mcq-item"><input type="radio" name="p1q9" id="p1q9c"><label for="p1q9c"><span class="opt-letter">C</span> <math><mfrac><mn>1</mn><mn>2</mn></mfrac></math>.</label></div>
+      <div class="mcq-item"><input type="radio" name="p1q9" id="p1q9d"><label for="p1q9d"><span class="opt-letter">D</span> <math><mfrac><mn>3</mn><mn>4</mn></mfrac></math>.</label></div>
+    </div>
+    <div class="solution-box">
+      <span class="ans-badge">Đáp án đúng: B</span><br>
+      Vì <math><mi>M</mi><mi>N</mi></math> là đường trung bình của hình bình hành <math><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi></math> nên <math><mi>M</mi><mi>N</mi><mo>∥</mo><mi>A</mi><mi>D</mi></math>. Do đó giao tuyến của <math><mo>(</mo><mi>M</mi><mi>N</mi><mi>P</mi><mo>)</mo></math> và <math><mo>(</mo><mi>S</mi><mi>A</mi><mi>D</mi><mo>)</mo></math> là đường thẳng qua <math><mi>P</mi></math> song song với <math><mi>A</mi><mi>D</mi></math>, cắt <math><mi>S</mi><mi>D</mi></math> tại <math><mi>Q</mi></math>. Theo định lí Ta-lét: <math><mfrac><mrow><mi>S</mi><mi>Q</mi></mrow><mrow><mi>S</mi><mi>D</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>S</mi><mi>P</mi></mrow><mrow><mi>S</mi><mi>A</mi></mrow></mfrac><mo>=</mo><mfrac><mn>2</mn><mn>3</mn></mfrac></math>.
+    </div>
+  </div>
+
+  <!-- Câu 10 -->
+  <div class="question-card">
+    <div class="q-text">
+      <span class="q-num">Câu 10.</span> Cho hình chóp <math><mi>S</mi><mo>.</mo><mi>A</mi><mi>B</mi><mi>C</mi></math> có <math><mi>M</mi><mo>,</mo><mi>N</mi><mo>,</mo><mi>P</mi></math> lần lượt là trung điểm của các cạnh <math><mi>S</mi><mi>A</mi><mo>,</mo><mi>S</mi><mi>B</mi><mo>,</mo><mi>S</mi><mi>C</mi></math>. Mặt phẳng <math><mo>(</mo><mi>M</mi><mi>N</mi><mi>P</mi><mo>)</mo></math> song song với mặt phẳng nào dưới đây?
+    </div>
+    <div class="mcq-options">
+      <div class="mcq-item is-correct"><input type="radio" name="p1q10" id="p1q10a"><label for="p1q10a"><span class="opt-letter">A</span> <math><mo>(</mo><mi>A</mi><mi>B</mi><mi>C</mi><mo>)</mo></math>.</label></div>
+      <div class="mcq-item"><input type="radio" name="p1q10" id="p1q10b"><label for="p1q10b"><span class="opt-letter">B</span> <math><mo>(</mo><mi>S</mi><mi>A</mi><mi>B</mi><mo>)</mo></math>.</label></div>
+      <div class="mcq-item"><input type="radio" name="p1q10" id="p1q10c"><label for="p1q10c"><span class="opt-letter">C</span> <math><mo>(</mo><mi>S</mi><mi>B</mi><mi>C</mi><mo>)</mo></math>.</label></div>
+      <div class="mcq-item"><input type="radio" name="p1q10" id="p1q10d"><label for="p1q10d"><span class="opt-letter">D</span> <math><mo>(</mo><mi>S</mi><mi>A</mi><mi>C</mi><mo>)</mo></math>.</label></div>
+    </div>
+    <div class="solution-box">
+      <span class="ans-badge">Đáp án đúng: A</span><br>
+      Ta có <math><mi>M</mi><mi>N</mi><mo>∥</mo><mi>A</mi><mi>B</mi></math> và <math><mi>N</mi><mi>P</mi><mo>∥</mo><mi>B</mi><mi>C</mi></math>, nên <math><mo>(</mo><mi>M</mi><mi>N</mi><mi>P</mi><mo>)</mo><mo>∥</mo><mo>(</mo><mi>A</mi><mi>B</mi><mi>C</mi><mo>)</mo></math>.
+    </div>
+  </div>
+
+  <!-- Câu 11 -->
+  <div class="question-card">
+    <div class="q-text">
+      <span class="q-num">Câu 11.</span> Một hình lăng trụ có đáy là tam giác thì có tất cả bao nhiêu mặt?
+    </div>
+    <div class="mcq-options">
+      <div class="mcq-item"><input type="radio" name="p1q11" id="p1q11a"><label for="p1q11a"><span class="opt-letter">A</span> 3.</label></div>
+      <div class="mcq-item"><input type="radio" name="p1q11" id="p1q11b"><label for="p1q11b"><span class="opt-letter">B</span> 4.</label></div>
+      <div class="mcq-item is-correct"><input type="radio" name="p1q11" id="p1q11c"><label for="p1q11c"><span class="opt-letter">C</span> 5.</label></div>
+      <div class="mcq-item"><input type="radio" name="p1q11" id="p1q11d"><label for="p1q11d"><span class="opt-letter">D</span> 6.</label></div>
+    </div>
+    <div class="solution-box">
+      <span class="ans-badge">Đáp án đúng: C</span><br>
+      Hình lăng trụ tam giác gồm 2 mặt đáy và 3 mặt bên, tổng cộng có <strong>5</strong> mặt.
+    </div>
+  </div>
+
+  <!-- Câu 12 -->
+  <div class="question-card">
+    <div class="q-text">
+      <span class="q-num">Câu 12.</span> Giá trị của giới hạn <math><munder><mi>lim</mi><mrow><mi>n</mi><mo>→</mo><mo>+</mo><mo>∞</mo></mrow></munder><mfrac><mrow><mn>4</mn><msup><mi>n</mi><mn>2</mn></msup><mo>−</mo><mn>3</mn><mi>n</mi><mo>+</mo><mn>1</mn></mrow><mrow><mn>2</mn><msup><mi>n</mi><mn>2</mn></msup><mo>+</mo><mn>5</mn><mi>n</mi><mo>−</mo><mn>2</mn></mrow></mfrac></math> bằng:
+    </div>
+    <div class="mcq-options">
+      <div class="mcq-item"><input type="radio" name="p1q12" id="p1q12a"><label for="p1q12a"><span class="opt-letter">A</span> 4.</label></div>
+      <div class="mcq-item"><input type="radio" name="p1q12" id="p1q12b"><label for="p1q12b"><span class="opt-letter">B</span> <math><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></math>.</label></div>
+      <div class="mcq-item"><input type="radio" name="p1q12" id="p1q12c"><label for="p1q12c"><span class="opt-letter">C</span> 0.</label></div>
+      <div class="mcq-item is-correct"><input type="radio" name="p1q12" id="p1q12d"><label for="p1q12d"><span class="opt-letter">D</span> 2.</label></div>
+    </div>
+    <div class="solution-box">
+      <span class="ans-badge">Đáp án đúng: D</span><br>
+      Chia cả tử và mẫu cho <math><msup><mi>n</mi><mn>2</mn></msup></math>: <math><munder><mi>lim</mi><mrow><mi>n</mi><mo>→</mo><mo>+</mo><mo>∞</mo></mrow></munder><mfrac><mrow><mn>4</mn><mo>−</mo><mfrac><mn>3</mn><mi>n</mi></mfrac><mo>+</mo><mfrac><mn>1</mn><msup><mi>n</mi><mn>2</mn></msup></mfrac></mrow><mrow><mn>2</mn><mo>+</mo><mfrac><mn>5</mn><mi>n</mi></mfrac><mo>−</mo><mfrac><mn>2</mn><msup><mi>n</mi><mn>2</mn></msup></mfrac></mrow></mfrac><mo>=</mo><mfrac><mn>4</mn><mn>2</mn></mfrac><mo>=</mo><mn>2</mn></math>.
+    </div>
+  </div>
+
+  <!-- ================= PHẦN II ================= -->
+  <div class="part-title">
+    PHẦN II. Câu trắc nghiệm đúng sai (2 câu – 2,0 điểm)
+    <span class="part-note">Học sinh trả lời từ câu 1 đến câu 2. Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn Đúng hoặc Sai.</span>
+  </div>
+
+  <!-- P2 Câu 1 -->
+  <div class="question-card">
+    <div class="q-text">
+      <span class="q-num">Câu 1.</span> Cho cấp số cộng <math><mo>(</mo><msub><mi>u</mi><mi>n</mi></msub><mo>)</mo></math> có số hạng đầu <math><msub><mi>u</mi><mn>1</mn></msub><mo>=</mo><mn>2</mn></math> và công sai <math><mi>d</mi><mo>=</mo><mn>3</mn></math>. Xét tính đúng sai của các mệnh đề sau:
+    </div>
+    <table class="tf-table">
+      <tr><th>Mệnh đề</th><th>Đúng</th><th>Sai</th></tr>
+      <tr>
+        <td class="tf-stmt"><strong>a)</strong> Số hạng thứ hai của cấp số cộng là <math><msub><mi>u</mi><mn>2</mn></msub><mo>=</mo><mn>5</mn></math>.</td>
+        <td class="tf-choice is-correct"><input type="radio" name="p2q1a" id="p2q1a_t"><label for="p2q1a_t">Đúng</label></td>
+        <td class="tf-choice"><input type="radio" name="p2q1a" id="p2q1a_f"><label for="p2q1a_f">Sai</label></td>
+      </tr>
+      <tr>
+        <td class="tf-stmt"><strong>b)</strong> Số hạng tổng quát của cấp số cộng là <math><msub><mi>u</mi><mi>n</mi></msub><mo>=</mo><mn>3</mn><mi>n</mi><mo>−</mo><mn>1</mn></math>.</td>
+        <td class="tf-choice is-correct"><input type="radio" name="p2q1b" id="p2q1b_t"><label for="p2q1b_t">Đúng</label></td>
+        <td class="tf-choice"><input type="radio" name="p2q1b" id="p2q1b_f"><label for="p2q1b_f">Sai</label></td>
+      </tr>
+      <tr>
+        <td class="tf-stmt"><strong>c)</strong> Tổng 10 số hạng đầu tiên của cấp số cộng bằng 155.</td>
+        <td class="tf-choice is-correct"><input type="radio" name="p2q1c" id="p2q1c_t"><label for="p2q1c_t">Đúng</label></td>
+        <td class="tf-choice"><input type="radio" name="p2q1c" id="p2q1c_f"><label for="p2q1c_f">Sai</label></td>
+      </tr>
+      <tr>
+        <td class="tf-stmt"><strong>d)</strong> Tổng <math><mi>T</mi><mo>=</mo><mfrac><mn>1</mn><mrow><msub><mi>u</mi><mn>1</mn></msub><msub><mi>u</mi><mn>2</mn></msub></mrow></mfrac><mo>+</mo><mfrac><mn>1</mn><mrow><msub><mi>u</mi><mn>2</mn></msub><msub><mi>u</mi><mn>3</mn></msub></mrow></mfrac><mo>+</mo><mo>⋯</mo><mo>+</mo><mfrac><mn>1</mn><mrow><msub><mi>u</mi><mn>15</mn></msub><msub><mi>u</mi><mn>16</mn></msub></mrow></mfrac></math> bằng <math><mfrac><mn>15</mn><mn>94</mn></mfrac></math>.</td>
+        <td class="tf-choice is-correct"><input type="radio" name="p2q1d" id="p2q1d_t"><label for="p2q1d_t">Đúng</label></td>
+        <td class="tf-choice"><input type="radio" name="p2q1d" id="p2q1d_f"><label for="p2q1d_f">Sai</label></td>
+      </tr>
+    </table>
+    <div class="solution-box">
+      <span class="ans-badge">Đáp án: a) Đúng – b) Đúng – c) Đúng – d) Đúng</span><br>
+      • <strong>a) Đúng:</strong> <math><msub><mi>u</mi><mn>2</mn></msub><mo>=</mo><mn>2</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>5</mn></math>.<br>
+      • <strong>b) Đúng:</strong> <math><msub><mi>u</mi><mi>n</mi></msub><mo>=</mo><mn>2</mn><mo>+</mo><mn>3</mn><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>=</mo><mn>3</mn><mi>n</mi><mo>−</mo><mn>1</mn></math>.<br>
+      • <strong>c) Đúng:</strong> <math><msub><mi>S</mi><mn>10</mn></msub><mo>=</mo><mfrac><mn>10</mn><mn>2</mn></mfrac><mo>(</mo><mn>4</mn><mo>+</mo><mn>9</mn><mo>⋅</mo><mn>3</mn><mo>)</mo><mo>=</mo><mn>5</mn><mo>⋅</mo><mn>31</mn><mo>=</mo><mn>155</mn></math>.<br>
+      • <strong>d) Đúng:</strong> Phân tích <math><mfrac><mn>1</mn><mrow><msub><mi>u</mi><mi>k</mi></msub><msub><mi>u</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>3</mn></mfrac><mfenced><mrow><mfrac><mn>1</mn><msub><mi>u</mi><mi>k</mi></msub></mfrac><mo>−</mo><mfrac><mn>1</mn><msub><mi>u</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub></mfrac></mrow></mfenced></math>, suy ra <math><mi>T</mi><mo>=</mo><mfrac><mn>1</mn><mn>3</mn></mfrac><mfenced><mrow><mfrac><mn>1</mn><msub><mi>u</mi><mn>1</mn></msub></mfrac><mo>−</mo><mfrac><mn>1</mn><msub><mi>u</mi><mn>16</mn></msub></mfrac></mrow></mfenced><mo>=</mo><mfrac><mn>1</mn><mn>3</mn></mfrac><mfenced><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>−</mo><mfrac><mn>1</mn><mn>47</mn></mfrac></mrow></mfenced><mo>=</mo><mfrac><mn>15</mn><mn>94</mn></mfrac></math>.
+    </div>
+  </div>
+
+  <!-- P2 Câu 2 -->
+  <div class="question-card">
+    <div class="q-text">
+      <span class="q-num">Câu 2.</span> Xét các giới hạn của hàm số sau. Các mệnh đề dưới đây đúng hay sai?
+    </div>
+    <table class="tf-table">
+      <tr><th>Mệnh đề</th><th>Đúng</th><th>Sai</th></tr>
+      <tr>
+        <td class="tf-stmt"><strong>a)</strong> <math><munder><mi>lim</mi><mrow><mi>x</mi><mo>→</mo><mn>2</mn></mrow></munder><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn></mrow><mrow><mi>x</mi><mo>−</mo><mn>2</mn></mrow></mfrac><mo>=</mo><mn>4</mn></math>.</td>
+        <td class="tf-choice is-correct"><input type="radio" name="p2q2a" id="p2q2a_t"><label for="p2q2a_t">Đúng</label></td>
+        <td class="tf-choice"><input type="radio" name="p2q2a" id="p2q2a_f"><label for="p2q2a_f">Sai</label></td>
+      </tr>
+      <tr>
+        <td class="tf-stmt"><strong>b)</strong> <math><munder><mi>lim</mi><mrow><mi>x</mi><mo>→</mo><mo>+</mo><mo>∞</mo></mrow></munder><mfrac><mrow><mn>6</mn><mi>x</mi><mo>−</mo><mn>1</mn></mrow><mrow><mn>2</mn><mi>x</mi><mo>+</mo><mn>3</mn></mrow></mfrac><mo>=</mo><mn>3</mn></math>.</td>
+        <td class="tf-choice is-correct"><input type="radio" name="p2q2b" id="p2q2b_t"><label for="p2q2b_t">Đúng</label></td>
+        <td class="tf-choice"><input type="radio" name="p2q2b" id="p2q2b_f"><label for="p2q2b_f">Sai</label></td>
+      </tr>
+      <tr>
+        <td class="tf-stmt"><strong>c)</strong> <math><munder><mi>lim</mi><mrow><mi>x</mi><mo>→</mo><msup><mn>1</mn><mo>+</mo></msup></mrow></munder><mfrac><mrow><mn>2</mn><mi>x</mi><mo>+</mo><mn>1</mn></mrow><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mo>−</mo><mo>∞</mo></math>.</td>
+        <td class="tf-choice"><input type="radio" name="p2q2c" id="p2q2c_t"><label for="p2q2c_t">Đúng</label></td>
+        <td class="tf-choice is-correct"><input type="radio" name="p2q2c" id="p2q2c_f"><label for="p2q2c_f">Sai</label></td>
+      </tr>
+      <tr>
+        <td class="tf-stmt"><strong>d)</strong> Biết <math><munder><mi>lim</mi><mrow><mi>x</mi><mo>→</mo><mn>1</mn></mrow></munder><mfrac><mrow><msqrt><mrow><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow></msqrt><mo>−</mo><mn>2</mn></mrow><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mfrac><mn>3</mn><mn>4</mn></mfrac></math> (với <math><mi>a</mi></math> và <math><mi>b</mi></math> là các số thực). Khi đó <math><mi>a</mi><mo>+</mo><mi>b</mi><mo>=</mo><mn>4</mn></math>.</td>
+        <td class="tf-choice is-correct"><input type="radio" name="p2q2d" id="p2q2d_t"><label for="p2q2d_t">Đúng</label></td>
+        <td class="tf-choice"><input type="radio" name="p2q2d" id="p2q2d_f"><label for="p2q2d_f">Sai</label></td>
+      </tr>
+    </table>
+    <div class="solution-box">
+      <span class="ans-badge">Đáp án: a) Đúng – b) Đúng – c) Sai – d) Đúng</span><br>
+      • <strong>a) Đúng:</strong> <math><munder><mi>lim</mi><mrow><mi>x</mi><mo>→</mo><mn>2</mn></mrow></munder><mo>(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo>)</mo><mo>=</mo><mn>4</mn></math>.<br>
+      • <strong>b) Đúng:</strong> <math><munder><mi>lim</mi><mrow><mi>x</mi><mo>→</mo><mo>+</mo><mo>∞</mo></mrow></munder><mfrac><mrow><mn>6</mn><mo>−</mo><mfrac><mn>1</mn><mi>x</mi></mfrac></mrow><mrow><mn>2</mn><mo>+</mo><mfrac><mn>3</mn><mi>x</mi></mfrac></mrow></mfrac><mo>=</mo><mn>3</mn></math>.<br>
+      • <strong>c) Sai:</strong> Khi <math><mi>x</mi><mo>→</mo><msup><mn>1</mn><mo>+</mo></msup></math>, tử tiến về <math><mn>3</mn><mo>&gt;</mo><mn>0</mn></math> và mẫu <math><mi>x</mi><mo>−</mo><mn>1</mn><mo>&gt;</mo><mn>0</mn></math> tiến về <math><mn>0</mn></math>, nên giới hạn bằng <math><mo>+</mo><mo>∞</mo></math>.<br>
+      • <strong>d) Đúng:</strong> Để giới hạn hữu hạn thì tử triệt tiêu tại <math><mi>x</mi><mo>=</mo><mn>1</mn><mo>⇒</mo><msqrt><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow></msqrt><mo>−</mo><mn>2</mn><mo>=</mo><mn>0</mn><mo>⇔</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>=</mo><mn>4</mn></math> (với <math><mi>a</mi><mo>=</mo><mn>3</mn><mo>,</mo><mi>b</mi><mo>=</mo><mn>1</mn></math>).
+    </div>
+  </div>
+
+  <!-- ================= PHẦN III ================= -->
+  <div class="part-title">
+    PHẦN III. Câu trắc nghiệm trả lời ngắn (5 câu – 2,0 điểm)
+    <span class="part-note">Học sinh trả lời các câu hỏi dưới đây bằng cách điền số thích hợp vào ô tương ứng.</span>
+  </div>
+
+  <!-- P3 Câu 1 -->
+  <div class="question-card">
+    <div class="q-text">
+      <span class="q-num">Câu 1.</span> Cho cấp số nhân <math><mo>(</mo><msub><mi>u</mi><mi>n</mi></msub><mo>)</mo></math> có số hạng đầu <math><msub><mi>u</mi><mn>1</mn></msub><mo>=</mo><mn>3</mn></math> và công bội <math><mi>q</mi><mo>=</mo><mn>2</mn></math>. Số 192 là số hạng thứ bao nhiêu của cấp số nhân đã cho?
+    </div>
+    <div class="sa-input-row">
+      <label for="sa1">Đáp số:</label>
+      <input type="text" id="sa1" placeholder="Nhập kết quả...">
+    </div>
+    <div class="solution-box">
+      <span class="ans-badge">Đáp số: 7</span><br>
+      Ta có <math><msub><mi>u</mi><mi>n</mi></msub><mo>=</mo><msub><mi>u</mi><mn>1</mn></msub><mo>⋅</mo><msup><mi>q</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>⇔</mo><mn>192</mn><mo>=</mo><mn>3</mn><mo>⋅</mo><msup><mn>2</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>⇔</mo><msup><mn>2</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>=</mo><mn>64</mn><mo>=</mo><msup><mn>2</mn><mn>6</mn></msup><mo>⇔</mo><mi>n</mi><mo>=</mo><mn>7</mn></math>.
+    </div>
+  </div>
+
+  <!-- P3 Câu 2 -->
+  <div class="question-card">
+    <div class="q-text">
+      <span class="q-num">Câu 2.</span> Một người thả một quả bóng cao su từ độ cao 12 m xuống mặt sàn phẳng. Mỗi lần chạm sàn, quả bóng nảy lên đạt độ cao bằng <math><mfrac><mn>3</mn><mn>4</mn></mfrac></math> độ cao của lần rơi ngay trước đó. Giả sử quả bóng luôn chuyển động theo phương thẳng đứng và cứ nảy lên rơi xuống mãi mãi. Tính tổng quãng đường quả bóng đi được cho đến khi dừng hẳn (đơn vị: mét).
+    </div>
+    <div class="sa-input-row">
+      <label for="sa2">Đáp số:</label>
+      <input type="text" id="sa2" placeholder="Nhập kết quả...">
+    </div>
+    <div class="solution-box">
+      <span class="ans-badge">Đáp số: 84</span><br>
+      Tổng quãng đường quả bóng rơi xuống là <math><msub><mi>S</mi><mn>1</mn></msub><mo>=</mo><mfrac><mn>12</mn><mrow><mn>1</mn><mo>−</mo><mfrac><mn>3</mn><mn>4</mn></mfrac></mrow></mfrac><mo>=</mo><mn>48</mn><mtext> m</mtext></math>; tổng quãng đường quả bóng nảy lên là <math><msub><mi>S</mi><mn>2</mn></msub><mo>=</mo><mfrac><mn>9</mn><mrow><mn>1</mn><mo>−</mo><mfrac><mn>3</mn><mn>4</mn></mfrac></mrow></mfrac><mo>=</mo><mn>36</mn><mtext> m</mtext></math>. Tổng quãng đường đi được là <math><mn>48</mn><mo>+</mo><mn>36</mn><mo>=</mo><mn>84</mn><mtext> m</mtext></math>.
+    </div>
+  </div>
+
+  <!-- P3 Câu 3 -->
+  <div class="question-card">
+    <div class="q-text">
+      <span class="q-num">Câu 3.</span> Một hồ chứa đang có 400 lít nước ngọt. Người ta bơm nước muối có nồng độ 20 gam/lít vào hồ với tốc độ 10 lít/phút. Biết nồng độ muối trong hồ sau <math><mi>t</mi></math> phút là <math><mi>C</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>20</mn><mi>t</mi></mrow><mrow><mn>40</mn><mo>+</mo><mi>t</mi></mrow></mfrac></math> (gam/lít). Hỏi sau bao nhiêu phút kể từ lúc bắt đầu bơm thì nồng độ muối trong hồ đạt 16 gam/lít?
+    </div>
+    <div class="sa-input-row">
+      <label for="sa3">Đáp số:</label>
+      <input type="text" id="sa3" placeholder="Nhập kết quả...">
+    </div>
+    <div class="solution-box">
+      <span class="ans-badge">Đáp số: 160</span><br>
+      Giải phương trình <math><mi>C</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>16</mn><mo>⇔</mo><mfrac><mrow><mn>20</mn><mi>t</mi></mrow><mrow><mn>40</mn><mo>+</mo><mi>t</mi></mrow></mfrac><mo>=</mo><mn>16</mn><mo>⇔</mo><mn>20</mn><mi>t</mi><mo>=</mo><mn>640</mn><mo>+</mo><mn>16</mn><mi>t</mi><mo>⇔</mo><mn>4</mn><mi>t</mi><mo>=</mo><mn>640</mn><mo>⇔</mo><mi>t</mi><mo>=</mo><mn>160</mn></math> phút.
+    </div>
+  </div>
+
+  <!-- P3 Câu 4 -->
+  <div class="question-card">
+    <div class="q-text">
+      <span class="q-num">Câu 4.</span> Điểm kiểm tra môn Toán của 40 học sinh lớp 11B được thống kê trong bảng mẫu số liệu ghép nhóm sau:
+    </div>
+    <table class="data-table">
+      <tr><th>Điểm</th><td>[5; 6)</td><td>[6; 7)</td><td>[7; 8)</td><td>[8; 9)</td><td>[9; 10)</td></tr>
+      <tr><th>Số học sinh</th><td>4</td><td>10</td><td>16</td><td>7</td><td>3</td></tr>
+    </table>
+    <div class="q-text">Tính trung vị của mẫu số liệu ghép nhóm trên (viết kết quả dưới dạng số thập phân).</div>
+    <div class="sa-input-row">
+      <label for="sa4">Đáp số:</label>
+      <input type="text" id="sa4" placeholder="Nhập kết quả...">
+    </div>
+    <div class="solution-box">
+      <span class="ans-badge">Đáp số: 7,375</span><br>
+      Cỡ mẫu <math><mi>n</mi><mo>=</mo><mn>40</mn></math>, vị trí trung vị là 20 thuộc nhóm [7; 8). Công thức trung vị:<br>
+      <math><msub><mi>M</mi><mi>e</mi></msub><mo>=</mo><mn>7</mn><mo>+</mo><mfrac><mrow><mn>20</mn><mo>−</mo><mn>14</mn></mrow><mn>16</mn></mfrac><mo>⋅</mo><mn>1</mn><mo>=</mo><mn>7</mn><mo>+</mo><mfrac><mn>6</mn><mn>16</mn></mfrac><mo>=</mo><mn>7,375</mn></math>.
+    </div>
+  </div>
+
+  <!-- P3 Câu 5 -->
+  <div class="question-card">
+    <div class="q-text">
+      <span class="q-num">Câu 5.</span> Một hệ thống lọc nước công nghiệp loại bỏ được 20% lượng tạp chất có trong nước sau mỗi lần lọc. Hỏi cần lọc qua hệ thống này ít nhất bao nhiêu lần để lượng tạp chất còn lại trong nước nhỏ hơn 10% lượng tạp chất ban đầu?
+    </div>
+    <div class="sa-input-row">
+      <label for="sa5">Đáp số:</label>
+      <input type="text" id="sa5" placeholder="Nhập kết quả...">
+    </div>
+    <div class="solution-box">
+      <span class="ans-badge">Đáp số: 11</span><br>
+      Gọi <math><msub><mi>m</mi><mn>0</mn></msub></math> (<math><msub><mi>m</mi><mn>0</mn></msub><mo>&gt;</mo><mn>0</mn></math>) là lượng tạp chất ban đầu. Sau mỗi lần lọc còn lại <math><mn>80</mn><mo>%</mo><mo>=</mo><mn>0,8</mn></math> lượng tạp chất ngay trước đó.<br>
+      Sau <math><mi>n</mi></math> lần lọc, lượng tạp chất còn lại là <math><msub><mi>u</mi><mi>n</mi></msub><mo>=</mo><msub><mi>m</mi><mn>0</mn></msub><mo>⋅</mo><msup><mn>0,8</mn><mi>n</mi></msup></math>.<br>
+      Điều kiện <math><msub><mi>m</mi><mn>0</mn></msub><mo>⋅</mo><msup><mn>0,8</mn><mi>n</mi></msup><mo>&lt;</mo><mn>0,1</mn><msub><mi>m</mi><mn>0</mn></msub><mo>⇔</mo><msup><mn>0,8</mn><mi>n</mi></msup><mo>&lt;</mo><mn>0,1</mn></math>. Thử trực tiếp: <math><msup><mn>0,8</mn><mn>10</mn></msup><mo>≈</mo><mn>0,1074</mn><mo>&gt;</mo><mn>0,1</mn></math> và <math><msup><mn>0,8</mn><mn>11</mn></msup><mo>≈</mo><mn>0,0859</mn><mo>&lt;</mo><mn>0,1</mn></math>. Vậy cần lọc ít nhất <strong>11</strong> lần.
+    </div>
+  </div>
+
+  <!-- ================= PHẦN IV ================= -->
+  <div class="part-title">
+    PHẦN IV. Tự luận (3 câu – 3,0 điểm)
+    <span class="part-note">Học sinh trình bày lời giải chi tiết vào vở hoặc khung nháp bên dưới, sau đó bấm Nộp bài để đối chiếu đáp án.</span>
+  </div>
+
+  <!-- P4 Câu 1 -->
+  <div class="question-card">
+    <div class="q-text">
+      <span class="q-num">Câu 1.</span> (0,75 điểm) Giải phương trình <math><mi>cos</mi><mfenced><mrow><mn>2</mn><mi>x</mi><mo>−</mo><mfrac><mi>π</mi><mn>3</mn></mfrac></mrow></mfenced><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></math> và tìm tất cả các nghiệm của phương trình thuộc đoạn <math><mo>[</mo><mn>0</mn><mo>;</mo><mi>π</mi><mo>]</mo></math>.
+    </div>
+    <div class="essay-box"><textarea placeholder="Nhập nháp lời giải Câu 1..."></textarea></div>
+    <div class="solution-box">
+      <span class="ans-badge">Hướng dẫn chấm Câu 1 (0,75 điểm)</span><br>
+      • <strong>Giải phương trình (0,5 điểm):</strong><br>
+      <math><mi>cos</mi><mfenced><mrow><mn>2</mn><mi>x</mi><mo>−</mo><mfrac><mi>π</mi><mn>3</mn></mfrac></mrow></mfenced><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>⇔</mo><mn>2</mn><mi>x</mi><mo>−</mo><mfrac><mi>π</mi><mn>3</mn></mfrac><mo>=</mo><mo>±</mo><mfrac><mi>π</mi><mn>3</mn></mfrac><mo>+</mo><mi>k</mi><mn>2</mn><mi>π</mi><mo>⇔</mo><mfenced open="[" close=""><mtable columnalign="left"><mtr><mtd><mi>x</mi><mo>=</mo><mfrac><mi>π</mi><mn>3</mn></mfrac><mo>+</mo><mi>k</mi><mi>π</mi></mtd></mtr><mtr><mtd><mi>x</mi><mo>=</mo><mi>k</mi><mi>π</mi></mtd></mtr></mtable></mfenced></math> (<math><mi>k</mi><mo>∈</mo><mi>ℤ</mi></math>).<br>
+      • <strong>Tìm nghiệm trên <math><mo>[</mo><mn>0</mn><mo>;</mo><mi>π</mi><mo>]</mo></math> (0,25 điểm):</strong> Chọn <math><mi>k</mi><mo>=</mo><mn>0</mn></math> và <math><mi>k</mi><mo>=</mo><mn>1</mn></math>, thu được ba nghiệm thuộc đoạn <math><mo>[</mo><mn>0</mn><mo>;</mo><mi>π</mi><mo>]</mo></math> là <math><mi>x</mi><mo>=</mo><mn>0</mn></math>, <math><mi>x</mi><mo>=</mo><mfrac><mi>π</mi><mn>3</mn></mfrac></math> và <math><mi>x</mi><mo>=</mo><mi>π</mi></math>.
+    </div>
+  </div>
+
+  <!-- P4 Câu 2 -->
+  <div class="question-card">
+    <div class="q-text">
+      <span class="q-num">Câu 2.</span> (0,75 điểm) Tính giới hạn <math><mi>L</mi><mo>=</mo><munder><mi>lim</mi><mrow><mi>n</mi><mo>→</mo><mo>+</mo><mo>∞</mo></mrow></munder><mfenced><mrow><msqrt><mrow><mn>9</mn><msup><mi>n</mi><mn>2</mn></msup><mo>+</mo><mn>6</mn><mi>n</mi><mo>−</mo><mn>2</mn></mrow></msqrt><mo>−</mo><msqrt><mrow><mn>9</mn><msup><mi>n</mi><mn>2</mn></msup><mo>−</mo><mn>12</mn><mi>n</mi><mo>+</mo><mn>5</mn></mrow></msqrt><mo>+</mo><mfrac><mrow><mn>2</mn><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mrow><mn>4</mn><mi>n</mi><mo>+</mo><mn>3</mn></mrow></mfrac></mrow></mfenced></math>.
+    </div>
+    <div class="essay-box"><textarea placeholder="Nhập nháp lời giải Câu 2..."></textarea></div>
+    <div class="solution-box">
+      <span class="ans-badge">Hướng dẫn chấm Câu 2 (0,75 điểm)</span><br>
+      • <strong>Bước 1 (Tách giới hạn và nhân lượng liên hợp bậc hai – 0,25 điểm):</strong><br>
+      <math><mi>L</mi><mo>=</mo><munder><mi>lim</mi><mrow><mi>n</mi><mo>→</mo><mo>+</mo><mo>∞</mo></mrow></munder><mfenced><mrow><msqrt><mrow><mn>9</mn><msup><mi>n</mi><mn>2</mn></msup><mo>+</mo><mn>6</mn><mi>n</mi><mo>−</mo><mn>2</mn></mrow></msqrt><mo>−</mo><msqrt><mrow><mn>9</mn><msup><mi>n</mi><mn>2</mn></msup><mo>−</mo><mn>12</mn><mi>n</mi><mo>+</mo><mn>5</mn></mrow></msqrt></mrow></mfenced><mo>+</mo><munder><mi>lim</mi><mrow><mi>n</mi><mo>→</mo><mo>+</mo><mo>∞</mo></mrow></munder><mfrac><mrow><mn>2</mn><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mrow><mn>4</mn><mi>n</mi><mo>+</mo><mn>3</mn></mrow></mfrac></math><br>
+      <math><mphantom><mi>L</mi></mphantom><mo>=</mo><munder><mi>lim</mi><mrow><mi>n</mi><mo>→</mo><mo>+</mo><mo>∞</mo></mrow></munder><mfrac><mrow><mn>18</mn><mi>n</mi><mo>−</mo><mn>7</mn></mrow><mrow><msqrt><mrow><mn>9</mn><msup><mi>n</mi><mn>2</mn></msup><mo>+</mo><mn>6</mn><mi>n</mi><mo>−</mo><mn>2</mn></mrow></msqrt><mo>+</mo><msqrt><mrow><mn>9</mn><msup><mi>n</mi><mn>2</mn></msup><mo>−</mo><mn>12</mn><mi>n</mi><mo>+</mo><mn>5</mn></mrow></msqrt></mrow></mfrac><mo>+</mo><munder><mi>lim</mi><mrow><mi>n</mi><mo>→</mo><mo>+</mo><mo>∞</mo></mrow></munder><mfrac><mrow><mn>2</mn><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mrow><mn>4</mn><mi>n</mi><mo>+</mo><mn>3</mn></mrow></mfrac></math>.<br>
+      • <strong>Bước 2 (Chia tử và mẫu cho <math><mi>n</mi></math> – 0,25 điểm):</strong><br>
+      <math><mi>L</mi><mo>=</mo><munder><mi>lim</mi><mrow><mi>n</mi><mo>→</mo><mo>+</mo><mo>∞</mo></mrow></munder><mfrac><mrow><mn>18</mn><mo>−</mo><mfrac><mn>7</mn><mi>n</mi></mfrac></mrow><mrow><msqrt><mrow><mn>9</mn><mo>+</mo><mfrac><mn>6</mn><mi>n</mi></mfrac><mo>−</mo><mfrac><mn>2</mn><msup><mi>n</mi><mn>2</mn></msup></mfrac></mrow></msqrt><mo>+</mo><msqrt><mrow><mn>9</mn><mo>−</mo><mfrac><mn>12</mn><mi>n</mi></mfrac><mo>+</mo><mfrac><mn>5</mn><msup><mi>n</mi><mn>2</mn></msup></mfrac></mrow></msqrt></mrow></mfrac><mo>+</mo><munder><mi>lim</mi><mrow><mi>n</mi><mo>→</mo><mo>+</mo><mo>∞</mo></mrow></munder><mfrac><mrow><mn>2</mn><mo>−</mo><mfrac><mn>1</mn><mi>n</mi></mfrac></mrow><mrow><mn>4</mn><mo>+</mo><mfrac><mn>3</mn><mi>n</mi></mfrac></mrow></mfrac></math>.<br>
+      • <strong>Bước 3 (Tính kết quả – 0,25 điểm):</strong><br>
+      <math><mi>L</mi><mo>=</mo><mfrac><mn>18</mn><mrow><mn>3</mn><mo>+</mo><mn>3</mn></mrow></mfrac><mo>+</mo><mfrac><mn>2</mn><mn>4</mn></mfrac><mo>=</mo><mn>3</mn><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>=</mo><mfrac><mn>7</mn><mn>2</mn></mfrac></math>.
+    </div>
+  </div>
+
+  <!-- P4 Câu 3 -->
+  <div class="question-card">
+    <div class="q-text">
+      <span class="q-num">Câu 3.</span> (1,5 điểm) Cho hình chóp <math><mi>S</mi><mo>.</mo><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi></math> có đáy <math><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi></math> là hình bình hành tâm <math><mi>O</mi></math>. Gọi <math><mi>M</mi></math> và <math><mi>N</mi></math> lần lượt là trung điểm của các cạnh <math><mi>S</mi><mi>A</mi></math> và <math><mi>S</mi><mi>D</mi></math>.
+    </div>
+    <div class="svg-wrap">
+      <svg viewBox="0 0 360 245" width="330" height="225" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="360" height="245" fill="#fff"/>
+        <!-- S(150, 22), A(105, 130), D(305, 130), B(45, 210), C(245, 210), O(175, 170), M(127.5, 76), N(227.5, 76) -->
+        <g stroke="#111" stroke-width="1.2" stroke-dasharray="5,4">
+          <line x1="150" y1="22" x2="105" y2="130"/>
+          <line x1="105" y1="130" x2="45" y2="210"/>
+          <line x1="105" y1="130" x2="305" y2="130"/>
+          <line x1="105" y1="130" x2="245" y2="210"/>
+          <line x1="45" y1="210" x2="305" y2="130"/>
+          <line x1="127.5" y1="76" x2="227.5" y2="76"/>
+        </g>
+        <g stroke="#111" stroke-width="1.4">
+          <line x1="150" y1="22" x2="45" y2="210"/>
+          <line x1="150" y1="22" x2="245" y2="210"/>
+          <line x1="150" y1="22" x2="305" y2="130"/>
+          <line x1="45" y1="210" x2="245" y2="210"/>
+          <line x1="245" y1="210" x2="305" y2="130"/>
+        </g>
+        <g fill="#111">
+          <circle cx="150" cy="22" r="2.8"/>
+          <circle cx="105" cy="130" r="2.8"/>
+          <circle cx="45" cy="210" r="2.8"/>
+          <circle cx="245" cy="210" r="2.8"/>
+          <circle cx="305" cy="130" r="2.8"/>
+          <circle cx="175" cy="170" r="2.8"/>
+          <circle cx="127.5" cy="76" r="2.8"/>
+          <circle cx="227.5" cy="76" r="2.8"/>
+        </g>
+        <g font-family="Times New Roman, serif" font-size="16" font-style="italic" fill="#111">
+          <text x="147" y="15">S</text>
+          <text x="89" y="128">A</text>
+          <text x="30" y="218">B</text>
+          <text x="250" y="220">C</text>
+          <text x="312" y="132">D</text>
+          <text x="170" y="187">O</text>
+          <text x="111" y="74">M</text>
+          <text x="234" y="74">N</text>
+        </g>
+      </svg>
+    </div>
+    <div class="sub-q"><strong>a)</strong> (0,75 điểm) Tìm giao tuyến của hai mặt phẳng <math><mo>(</mo><mi>S</mi><mi>A</mi><mi>C</mi><mo>)</mo></math> và <math><mo>(</mo><mi>S</mi><mi>B</mi><mi>D</mi><mo>)</mo></math>.</div>
+    <div class="sub-q"><strong>b)</strong> (0,75 điểm) Chứng minh rằng đường thẳng <math><mi>M</mi><mi>N</mi></math> song song với mặt phẳng <math><mo>(</mo><mi>S</mi><mi>B</mi><mi>C</mi><mo>)</mo></math>.</div>
+    <div class="essay-box"><textarea placeholder="Nhập nháp lời giải Câu 3..."></textarea></div>
+    <div class="solution-box">
+      <span class="ans-badge">Hướng dẫn chấm Câu 3 (1,5 điểm)</span><br>
+      <strong>a) (0,75 điểm):</strong> Trong mặt phẳng <math><mo>(</mo><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi><mo>)</mo></math>, tâm <math><mi>O</mi></math> là giao điểm của <math><mi>A</mi><mi>C</mi></math> và <math><mi>B</mi><mi>D</mi></math>. Ta có <math><mi>S</mi><mo>∈</mo><mo>(</mo><mi>S</mi><mi>A</mi><mi>C</mi><mo>)</mo><mo>∩</mo><mo>(</mo><mi>S</mi><mi>B</mi><mi>D</mi><mo>)</mo></math> và <math><mi>O</mi><mo>∈</mo><mo>(</mo><mi>S</mi><mi>A</mi><mi>C</mi><mo>)</mo><mo>∩</mo><mo>(</mo><mi>S</mi><mi>B</mi><mi>D</mi><mo>)</mo></math>. Vậy giao tuyến của hai mặt phẳng <math><mo>(</mo><mi>S</mi><mi>A</mi><mi>C</mi><mo>)</mo></math> và <math><mo>(</mo><mi>S</mi><mi>B</mi><mi>D</mi><mo>)</mo></math> là đường thẳng <math><mi>S</mi><mi>O</mi></math>.<br>
+      <strong>b) (0,75 điểm):</strong> Trong tam giác <math><mi>S</mi><mi>A</mi><mi>D</mi></math>, <math><mi>M</mi></math> và <math><mi>N</mi></math> lần lượt là trung điểm của <math><mi>S</mi><mi>A</mi></math> và <math><mi>S</mi><mi>D</mi></math> nên <math><mi>M</mi><mi>N</mi></math> là đường trung bình, suy ra <math><mi>M</mi><mi>N</mi><mo>∥</mo><mi>A</mi><mi>D</mi></math>. Mặt khác <math><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi></math> là hình bình hành nên <math><mi>A</mi><mi>D</mi><mo>∥</mo><mi>B</mi><mi>C</mi></math>, do đó <math><mi>M</mi><mi>N</mi><mo>∥</mo><mi>B</mi><mi>C</mi></math>. Vì <math><mi>B</mi><mi>C</mi><mo>⊂</mo><mo>(</mo><mi>S</mi><mi>B</mi><mi>C</mi><mo>)</mo></math> và <math><mi>M</mi><mi>N</mi><mo>⊄</mo><mo>(</mo><mi>S</mi><mi>B</mi><mi>C</mi><mo>)</mo></math> nên <math><mi>M</mi><mi>N</mi><mo>∥</mo><mo>(</mo><mi>S</mi><mi>B</mi><mi>C</mi><mo>)</mo></math>.
+    </div>
+  </div>
+
+  <!-- ================= HƯỚNG DẪN QUY ĐỔI ĐIỂM ================= -->
+  <div class="scoring-guide">
+    <h3>Hướng dẫn quy đổi điểm (Tổng điểm tối đa: 10,0 điểm)</h3>
+    <table>
+      <tr><th>Phần</th><th>Số lượng</th><th>Cách tính điểm</th></tr>
+      <tr><td><strong>Phần I (Trắc nghiệm 4 lựa chọn)</strong></td><td>12 câu</td><td>Mỗi câu trả lời đúng được <strong>0,25 điểm</strong> (tối đa 3,0 điểm).</td></tr>
+      <tr><td><strong>Phần II (Trắc nghiệm Đúng/Sai)</strong></td><td>2 câu (8 ý)</td><td>Đúng 1 ý: <strong>0,1 điểm</strong>; đúng 2 ý: <strong>0,25 điểm</strong>; đúng 3 ý: <strong>0,5 điểm</strong>; đúng 4 ý: <strong>1,0 điểm</strong> (tối đa 2,0 điểm).</td></tr>
+      <tr><td><strong>Phần III (Trả lời ngắn)</strong></td><td>5 câu (chọn 4 câu theo ma trận)</td><td>Mỗi câu trả lời đúng được <strong>0,5 điểm</strong> (tối đa 2,0 điểm).</td></tr>
+      <tr><td><strong>Phần IV (Tự luận)</strong></td><td>3 câu</td><td>Câu 1: <strong>0,75 điểm</strong>; Câu 2: <strong>0,75 điểm</strong>; Câu 3: <strong>1,5 điểm</strong> (tối đa 3,0 điểm).</td></tr>
+    </table>
+  </div>
+
+  <div class="submitted-banner">
+    Đã nộp bài! Các đáp án đúng được tô màu XANH LÁ (lựa chọn sai tô màu ĐỎ). Xem đáp án chuẩn và lời giải chi tiết ngay dưới từng câu hỏi.
+  </div>
+
+  <div class="submit-area">
+    <label for="submit-toggle" class="submit-btn"></label>
+  </div>
+</div>
+
+</body>
+</html>
